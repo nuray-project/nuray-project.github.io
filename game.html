@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jump into Nuray's Career Quest, a playable journey through her studies, projects, and interests.">
+  <meta name="theme-color" content="#211c38">
+  <title>Career Quest | Nuray Iskandarli</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script src="js/game.js" defer></script>
+</head>
+<body class="game-page">
+  <a class="skip-link" href="#game-main">Skip to game</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Nuray Iskandarli, home"><span class="brand-mark">N</span><span>Nuray Iskandarli</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Toggle navigation</span><span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav game-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="game-main" class="game-main">
+    <section class="game-heading" aria-label="Game title">
+      <div><p class="eyebrow">A LITTLE ADVENTURE THROUGH MY WORLD</p><h1>Nuray’s <span>Career Quest</span></h1></div>
+      <p class="game-heading-note">Four chapters. A few good jumps. Lots to discover.</p>
+    </section>
+
+    <section class="game-shell" aria-label="Career Quest platform game">
+      <div class="game-hud" aria-live="polite">
+        <div class="hud-chapter"><span class="hud-label">CHAPTER <span id="chapter-number">01</span> / 04</span><strong id="chapter-name">Logic Lab</strong></div>
+        <div class="hud-progress"><span class="hud-label">PROFILE FINDS</span><strong><span id="collect-count">0</span><span class="hud-divider">/</span><span id="collect-total">12</span></strong></div>
+        <div class="hud-progress hud-hearts"><span class="hud-label">CHECKPOINT</span><strong id="checkpoint-label">START</strong></div>
+        <button id="pause-button" class="hud-pause" type="button" aria-label="Pause game" hidden>Ⅱ</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="quest-canvas" width="960" height="540" aria-label="Platform game. Use arrow keys or A and D to move, Space or W to jump, and reach the glowing exit." tabindex="0">
+          Your browser does not support HTML Canvas. You can still explore Nuray’s portfolio using the navigation above.
+        </canvas>
+
+        <section id="intro-panel" class="game-panel" aria-labelledby="intro-title">
+          <div class="panel-card intro-card">
+            <p class="panel-kicker"><span class="tiny-star">✦</span> YOUR NEXT ADVENTURE STARTS HERE</p>
+            <h2 id="intro-title">A curious mind<br><em>goes a long way.</em></h2>
+            <p>Run, jump, and explore four hand-built worlds. Find the glowing keepsakes to uncover real details about my studies, skills, projects, and the things I’m curious about.</p>
+            <div class="chapter-preview" aria-label="Four chapters">
+              <span><i>01</i> Logic Lab</span><span><i>02</i> Code Club</span><span><i>03</i> Project Workshop</span><span><i>04</i> Future Business City</span>
+            </div>
+            <div class="panel-actions"><button id="start-button" class="game-button game-button-primary" type="button">Start the quest <span aria-hidden="true">→</span></button><span class="control-hint">Move <kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> · Jump <kbd>Space</kbd> / <kbd>W</kbd></span></div>
+          </div>
+        </section>
+
+        <section id="collect-panel" class="game-panel" aria-labelledby="collect-title" hidden>
+          <div class="panel-card collect-card">
+            <span id="collect-icon" class="collect-icon" aria-hidden="true">✦</span>
+            <p id="collect-kicker" class="panel-kicker">A LITTLE ABOUT ME</p>
+            <h2 id="collect-title"></h2>
+            <p id="collect-copy"></p>
+            <button id="continue-button" class="game-button game-button-primary" type="button">Keep exploring <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section id="pause-panel" class="game-panel" aria-labelledby="pause-title" hidden>
+          <div class="panel-card pause-card">
+            <p class="panel-kicker">TAKE YOUR TIME</p>
+            <h2 id="pause-title">Quest paused.</h2>
+            <p>Your progress is right where you left it.</p>
+            <button id="resume-button" class="game-button game-button-primary" type="button">Back to the quest <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section id="finish-panel" class="game-panel" aria-labelledby="finish-title" hidden>
+          <div class="panel-card finish-card">
+            <span class="finish-spark" aria-hidden="true">✦</span>
+            <p class="panel-kicker">QUEST COMPLETE · NICE EXPLORING</p>
+            <h2 id="finish-title">The next chapter<br><em>is still unwritten.</em></h2>
+            <p id="finish-copy">You explored every world. Thanks for getting to know a little more about me.</p>
+            <div class="finish-stats"><span><strong id="finish-count">0</strong><small>profile finds</small></span><span><strong>04</strong><small>worlds explored</small></span></div>
+            <div class="panel-actions"><button id="replay-button" class="game-button game-button-primary" type="button">Play again <span aria-hidden="true">↻</span></button><a class="game-button game-button-quiet" href="index.html">Back to home</a></div>
+          </div>
+        </section>
+
+        <div id="game-announcer" class="sr-only" aria-live="assertive"></div>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="touch-move">
+          <button class="touch-button" type="button" data-control="left" aria-label="Move left">←</button>
+          <button class="touch-button" type="button" data-control="right" aria-label="Move right">→</button>
+        </div>
+        <button class="touch-button touch-jump" type="button" data-control="jump" aria-label="Jump">JUMP <span aria-hidden="true">↑</span></button>
+      </div>
+      <div class="game-footer">
+        <span><i class="legend-gem" aria-hidden="true"></i> Find the floating keepsakes</span>
+        <span><i class="legend-flag" aria-hidden="true">⚑</i> Checkpoints save your place</span>
+        <span><i class="legend-portal" aria-hidden="true"></i> Reach the glowing arch to continue</span>
+      </div>
+    </section>
+
+    <p class="game-note">A playful introduction, built from the details on my portfolio. Quest progress is saved on this device.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">N</span><span>Nuray Iskandarli</span></a><p>ADA University · SITE 1101 Individual Project 4 <span aria-hidden="true">✦</span></p><span class="footer-copy">© <span data-current-year>2026</span> Nuray Iskandarli</span></div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -10,7 +10,10 @@ about.html          Education, skills, languages, interests, and ambition
 projects.html       Project 1, Hour of Code, and Robotics placeholders
 resume.html         Interactive, browser-saved exploration of real profile details
 css/styles.css      Shared responsive design
+css/game.css        Career Quest page and responsive game interface
 js/main.js          Mobile navigation and resume interactions
+js/game.js          Canvas platform game, controls, chapters, and saved progress
+game.html           Four-chapter Career Quest game
 assets/images/      Project and profile images when provided
 ```
 
@@ -19,6 +22,8 @@ assets/images/      Project and profile images when provided
 The pages use the details supplied for this project. The project cards intentionally have no invented descriptions or image files; add Nuray's actual project summaries and images when available. No personal email address is published.
 
 The resume page awards exploration XP when a visitor opens a milestone card. XP tracks browsing progress only; it does not represent qualifications, work experience, or awards. Progress is stored locally in the visitor's browser.
+
+Career Quest is a standalone HTML5 Canvas platformer with four original chapters, keyboard and touch controls, checkpoints, hazards, profile collectibles, and browser-saved chapter and collection progress. Its collectible text reflects details already listed on the portfolio.
 
 ## Preview locally
 
