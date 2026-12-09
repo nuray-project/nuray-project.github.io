@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive resume journey through Nuray Iskandarli's real education, skills, languages, and interests.">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Resume Journey | Nuray Iskandarli</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Nuray Iskandarli, home"><span class="brand-mark">N</span><span>Nuray Iskandarli</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Toggle navigation</span><span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html" aria-current="page">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero container resume-hero">
+      <p class="eyebrow">A SMALL INTERACTIVE INTRODUCTION</p>
+      <h1>My learning path,<br><span class="text-accent">at your pace.</span></h1>
+      <p class="page-lead">Explore the cards below to reveal a badge and collect XP. These points track what you’ve explored—not work experience, qualifications, or awards.</p>
+    </section>
+
+    <section class="container quest-board" aria-labelledby="milestones-heading">
+      <div class="quest-dashboard">
+        <div class="player-avatar" aria-hidden="true">N</div>
+        <div class="player-info"><span class="card-kicker">STUDENT PROFILE</span><h2>Nuray Iskandarli</h2><p>Mathematics · ADA University</p></div>
+        <div class="xp-summary">
+          <span class="card-kicker">EXPLORATION XP</span>
+          <strong><span data-xp>0</span> <small>XP</small></strong>
+          <div class="progress-track" role="progressbar" aria-label="Resume cards explored" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span data-progress></span></div>
+          <span class="progress-caption" data-progress-caption>0 of 6 cards explored</span>
+        </div>
+      </div>
+
+      <div class="quest-heading"><div><p class="eyebrow">MILESTONES &amp; INTERESTS</p><h2 id="milestones-heading">Explore my story</h2></div><span class="quest-reset-hint">Your exploration progress is saved on this device.</span></div>
+
+      <div class="quest-list">
+        <article class="quest-card" data-milestone-card>
+          <div class="quest-number">01</div>
+          <div class="quest-details"><span class="card-kicker">ACADEMIC PATH</span><h3>Mathematics at ADA University</h3><p>Bachelor’s studies · 2025—2030</p><p class="quest-description">My current university studies are in Mathematics.</p></div>
+          <button class="quest-button" type="button" data-milestone="education" data-xp-value="20" aria-pressed="false"><span data-action-label>Explore this card</span><span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="quest-card" data-milestone-card>
+          <div class="quest-number">02</div>
+          <div class="quest-details"><span class="card-kicker">SCHOOL &amp; ENTRANCE EXAM</span><h3>Khirdalan City Secondary School No. 5</h3><p>University entrance examination score: 642.1</p><p class="quest-description">An important part of my academic path.</p></div>
+          <button class="quest-button" type="button" data-milestone="school" data-xp-value="20" aria-pressed="false"><span data-action-label>Explore this card</span><span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="quest-card" data-milestone-card>
+          <div class="quest-number">03</div>
+          <div class="quest-details"><span class="card-kicker">TECHNICAL SKILLS</span><h3>Python &amp; computer applications</h3><p>Python programming; basic knowledge of office and computer applications.</p></div>
+          <button class="quest-button" type="button" data-milestone="skills" data-xp-value="20" aria-pressed="false"><span data-action-label>Explore this card</span><span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="quest-card" data-milestone-card>
+          <div class="quest-number">04</div>
+          <div class="quest-details"><span class="card-kicker">LANGUAGES</span><h3>Four languages, different levels</h3><p>Azerbaijani — Native · English — B2 · Turkish — C1 · Russian — A1</p></div>
+          <button class="quest-button" type="button" data-milestone="languages" data-xp-value="20" aria-pressed="false"><span data-action-label>Explore this card</span><span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="quest-card" data-milestone-card>
+          <div class="quest-number">05</div>
+          <div class="quest-details"><span class="card-kicker">INTERESTS</span><h3>Business, new fields &amp; piano</h3><p>Banking, finance, accounting, management, entrepreneurship, learning, and playing piano.</p></div>
+          <button class="quest-button" type="button" data-milestone="interests" data-xp-value="20" aria-pressed="false"><span data-action-label>Explore this card</span><span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="quest-card" data-milestone-card>
+          <div class="quest-number">06</div>
+          <div class="quest-details"><span class="card-kicker">FUTURE AMBITION</span><h3>A business of my own</h3><p>My long-term goal is to establish my own business.</p></div>
+          <button class="quest-button" type="button" data-milestone="ambition" data-xp-value="20" aria-pressed="false"><span data-action-label>Explore this card</span><span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+
+      <div class="badge-shelf">
+        <div><p class="eyebrow">EXPLORATION BADGES</p><h2>Cards you’ve opened</h2></div>
+        <div class="badge-list" aria-live="polite">
+          <span class="badge-locked" data-badge="education">∑ <span>Studies</span></span>
+          <span class="badge-locked" data-badge="school">◇ <span>School</span></span>
+          <span class="badge-locked" data-badge="skills">⌘ <span>Skills</span></span>
+          <span class="badge-locked" data-badge="languages">文 <span>Languages</span></span>
+          <span class="badge-locked" data-badge="interests">♫ <span>Interests</span></span>
+          <span class="badge-locked" data-badge="ambition">↗ <span>Ambition</span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">N</span><span>Nuray Iskandarli</span></a><p>ADA University · SITE 1101 Individual Project 4 <span aria-hidden="true">✦</span></p><span class="footer-copy">© <span data-current-year>2026</span> Nuray Iskandarli</span></div>
+  </footer>
+</body>
+</html>

@@ -1,2 +1,35 @@
-# nuray-project.github.io
-Personal portfolio website for SITE 1101 – Principles of Information Systems.
+# Nuray Iskandarli — SITE 1101 Portfolio
+
+A personal portfolio for the SITE 1101 Individual Project 4. The site introduces Nuray, a Mathematics student at ADA University, and brings together her education, interests, skills, languages, and course project placeholders.
+
+## Pages and folders
+
+```text
+index.html          Personal introduction
+about.html          Education, skills, languages, interests, and ambition
+projects.html       Project 1, Hour of Code, and Robotics placeholders
+resume.html         Interactive, browser-saved exploration of real profile details
+css/styles.css      Shared responsive design
+js/main.js          Mobile navigation and resume interactions
+assets/images/      Project and profile images when provided
+```
+
+## Personal information and project content
+
+The pages use the details supplied for this project. The project cards intentionally have no invented descriptions or image files; add Nuray's actual project summaries and images when available. No personal email address is published.
+
+The resume page awards exploration XP when a visitor opens a milestone card. XP tracks browsing progress only; it does not represent qualifications, work experience, or awards. Progress is stored locally in the visitor's browser.
+
+## Preview locally
+
+Open `index.html` in a browser. The site uses relative paths and does not require a build step or external packages.
+
+## Deploy with GitHub Pages
+
+1. Push the repository to GitHub.
+2. Open the repository's **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Choose the branch containing the site and the `/ (root)` folder, then save.
+5. Open the published URL shown in the Pages settings after deployment finishes.
+
+Keep `index.html` in the repository root so GitHub Pages can use it as the home page.
