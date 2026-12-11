@@ -7,19 +7,19 @@ A personal portfolio for the SITE 1101 Individual Project 4. The site introduces
 ```text
 index.html          Personal introduction
 about.html          Education, skills, languages, interests, and ambition
-projects.html       Project 1, Hour of Code, and Robotics placeholders
+projects.html       Project contributions and photos for three course projects
 resume.html         Interactive, browser-saved exploration of real profile details
 css/styles.css      Shared responsive design
 css/game.css        Career Quest page and responsive game interface
 js/main.js          Mobile navigation and resume interactions
 js/game.js          Canvas platform game, controls, chapters, and saved progress
 game.html           Four-chapter Career Quest game
-assets/images/      Project and profile images when provided
+assets/images/      Project and profile photographs
 ```
 
 ## Personal information and project content
 
-The pages use the details supplied for this project. The project cards intentionally have no invented descriptions or image files; add Nuray's actual project summaries and images when available. No personal email address is published.
+The pages use the details supplied for this project. The project page lists Nuray's contributions and includes the provided project photos; it does not add unsupported project details. No personal email address is published.
 
 The resume page awards exploration XP when a visitor opens a milestone card. XP tracks browsing progress only; it does not represent qualifications, work experience, or awards. Progress is stored locally in the visitor's browser.
 
