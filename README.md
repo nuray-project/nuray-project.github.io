@@ -19,11 +19,11 @@ assets/images/      Project and profile photographs
 
 ## Personal information and project content
 
-The pages use the details supplied for this project. The project page lists Nuray's contributions, includes the provided project photos, and links to the videos for Constructing Logic Gates, Hour of Code, and Robotics. No personal email address is published.
+The portfolio contains three completed projects: Constructing Logic Gates, Hour of Code, and Robotics. The Projects page describes Nuray's contributions, includes the project photos, and links to each project's video. No personal email address is published.
 
 The resume page awards exploration XP when a visitor opens a milestone card. XP tracks browsing progress only; it does not represent qualifications, work experience, or awards. Progress is stored locally in the visitor's browser.
 
-Career Quest is a standalone HTML5 Canvas platformer with four original chapters: Logic Lab, Code Club, Robotics Workshop, and Future Business City. It includes logic-gate puzzles, moving and timed platforms, conveyors, spring pads, patrol hazards, checkpoints, keyboard and touch controls, synthesized sound effects, a keepsake codex, and browser-saved chapter and collection progress. Its collectible text reflects details already listed on the portfolio.
+Career Quest is a standalone vanilla HTML5 Canvas platform-adventure with four expanded worlds: Logic Lab, Code Club, Robotics Workshop, and Future Business City. It features logic-gate puzzles, moving and timed code blocks, jump pads, conveyors, spring pads, patrol bots, checkpoints, camera tracking, parallax backgrounds, particles, responsive keyboard and touch controls, synthesized sound effects, chapter select, a keepsake codex, and locally saved unlocked chapters, current chapter, and collectibles. Its collectible text reflects details already listed on the portfolio.
 
 ## Preview locally
 
