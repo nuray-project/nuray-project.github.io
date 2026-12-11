@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jump into Nuray's Career Quest, a playable journey through her studies, projects, and interests.">
-  <meta name="theme-color" content="#211c38">
+  <meta name="description" content="Explore four playable worlds in Nuray Iskandarli’s Career Quest, a portfolio platform adventure.">
+  <meta name="theme-color" content="#f8f4ff">
   <title>Career Quest | Nuray Iskandarli</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/game.css">
   <script src="js/game.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body class="game-page">
   <a class="skip-link" href="#game-main">Skip to game</a>
@@ -19,94 +20,159 @@
         <span class="sr-only">Toggle navigation</span><span></span><span></span><span></span>
       </button>
       <nav class="site-nav game-nav" id="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a>
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a><a href="game.html" aria-current="page">Career Quest</a>
       </nav>
     </div>
   </header>
 
   <main id="game-main" class="game-main">
     <section class="game-heading" aria-label="Game title">
-      <div><p class="eyebrow">A LITTLE ADVENTURE THROUGH MY WORLD</p><h1>Nuray’s <span>Career Quest</span></h1></div>
-      <p class="game-heading-note">Four chapters. A few good jumps. Lots to discover.</p>
+      <div>
+        <p class="eyebrow">A PORTFOLIO ADVENTURE</p>
+        <h1>Nuray’s <span>Career Quest</span></h1>
+      </div>
+      <p class="game-heading-note">Four worlds to explore. Real details to discover.</p>
     </section>
 
-    <section class="game-shell" aria-label="Career Quest platform game">
-      <div class="game-hud" aria-live="polite">
-        <div class="hud-chapter"><span class="hud-label">CHAPTER <span id="chapter-number">01</span> / 04</span><strong id="chapter-name">Logic Lab</strong></div>
-        <div class="hud-progress"><span class="hud-label">PROFILE FINDS</span><strong><span id="collect-count">0</span><span class="hud-divider">/</span><span id="collect-total">12</span></strong></div>
-        <div class="hud-progress hud-hearts"><span class="hud-label">CHECKPOINT</span><strong id="checkpoint-label">START</strong></div>
-        <button id="pause-button" class="hud-pause" type="button" aria-label="Pause game" hidden>Ⅱ</button>
+    <section class="game-shell" aria-label="Career Quest platform adventure">
+      <div class="game-hud">
+        <div class="hud-chapter">
+          <span class="hud-label">WORLD <span data-chapter-number>01</span> / 04</span>
+          <strong data-chapter-name>Logic Lab</strong>
+        </div>
+        <div class="hud-progress">
+          <span class="hud-label">KEEPSAKES</span>
+          <strong><span data-collect-count>0</span><span class="hud-divider">/</span><span data-collect-total>12</span></strong>
+        </div>
+        <p class="hud-message" data-world-message aria-live="polite">Find the glowing keepsakes.</p>
+        <div class="hud-actions">
+          <button class="hud-button" type="button" data-mute-button aria-pressed="false">Mute audio</button>
+          <button class="hud-button hud-pause" type="button" data-pause-button aria-label="Pause game" hidden>Ⅱ</button>
+        </div>
       </div>
 
-      <div class="canvas-wrap">
-        <canvas id="quest-canvas" width="960" height="540" aria-label="Platform game. Use arrow keys or A and D to move, Space or W to jump, and reach the glowing exit." tabindex="0">
+      <div class="canvas-wrap" data-canvas-wrap>
+        <canvas id="quest-canvas" width="960" height="540" aria-label="Career Quest platform game. Move with arrow keys or A and D, jump with Space, W, or Up, and double-jump while airborne." tabindex="0">
           Your browser does not support HTML Canvas. You can still explore Nuray’s portfolio using the navigation above.
         </canvas>
 
-        <section id="intro-panel" class="game-panel" aria-labelledby="intro-title">
+        <section class="game-screen" data-screen="title" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-description">
           <div class="panel-card intro-card">
-            <p class="panel-kicker"><span class="tiny-star">✦</span> YOUR NEXT ADVENTURE STARTS HERE</p>
+            <p class="panel-kicker">✦ &nbsp; FOUR WORLDS · TWELVE KEEPSAKES</p>
             <h2 id="intro-title">A curious mind<br><em>goes a long way.</em></h2>
-            <p>Run, jump, and explore four hand-built worlds. Find the glowing keepsakes to uncover real details about my studies, skills, projects, and the things I’m curious about.</p>
-            <div class="chapter-preview" aria-label="Four chapters">
-              <span><i>01</i> Logic Lab</span><span><i>02</i> Code Club</span><span><i>03</i> Project Workshop</span><span><i>04</i> Future Business City</span>
+            <p id="intro-description">Run, jump, solve little puzzles, and find keepsakes about my studies, projects, languages, and interests.</p>
+            <p class="saved-status" data-saved-status>Your adventure is ready when you are.</p>
+            <div class="panel-actions">
+              <button class="game-button game-button-primary" type="button" data-play-button>Start the quest <span aria-hidden="true">→</span></button>
+              <button class="game-button game-button-quiet" type="button" data-open-chapters>Chapter select</button>
+              <button class="game-button game-button-quiet" type="button" data-open-codex>Keepsake codex</button>
             </div>
-            <div class="panel-actions"><button id="start-button" class="game-button game-button-primary" type="button">Start the quest <span aria-hidden="true">→</span></button><span class="control-hint">Move <kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> · Jump <kbd>Space</kbd> / <kbd>W</kbd></span></div>
+            <p class="control-hint">Move <kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> · Jump <kbd>Space</kbd> / <kbd>W</kbd> · Double-jump in the air</p>
           </div>
         </section>
 
-        <section id="collect-panel" class="game-panel" aria-labelledby="collect-title" hidden>
-          <div class="panel-card collect-card">
-            <span id="collect-icon" class="collect-icon" aria-hidden="true">✦</span>
-            <p id="collect-kicker" class="panel-kicker">A LITTLE ABOUT ME</p>
-            <h2 id="collect-title"></h2>
-            <p id="collect-copy"></p>
-            <button id="continue-button" class="game-button game-button-primary" type="button">Keep exploring <span aria-hidden="true">→</span></button>
+        <section class="game-screen" data-screen="chapters" role="dialog" aria-modal="true" aria-labelledby="chapters-title" hidden>
+          <div class="panel-card list-card">
+            <p class="panel-kicker">CHOOSE A WORLD</p>
+            <h2 id="chapters-title">Chapter select</h2>
+            <p>Complete a world to unlock the next one.</p>
+            <div class="chapter-options" data-chapter-options></div>
+            <button class="game-button game-button-quiet" type="button" data-back-title>Back</button>
           </div>
         </section>
 
-        <section id="pause-panel" class="game-panel" aria-labelledby="pause-title" hidden>
-          <div class="panel-card pause-card">
+        <section class="game-screen" data-screen="codex" role="dialog" aria-modal="true" aria-labelledby="codex-title" hidden>
+          <div class="panel-card list-card codex-card">
+            <p class="panel-kicker">PORTFOLIO KEEPSAKES</p>
+            <h2 id="codex-title">Fact codex</h2>
+            <p data-codex-count>0 of 12 keepsakes discovered</p>
+            <div class="codex-entries" data-codex-entries></div>
+            <button class="game-button game-button-quiet" type="button" data-back-title>Back</button>
+          </div>
+        </section>
+
+        <section class="game-screen" data-screen="fact" role="dialog" aria-modal="true" aria-labelledby="fact-title" aria-describedby="fact-copy" hidden>
+          <div class="panel-card fact-card">
+            <span class="fact-glyph" data-fact-glyph aria-hidden="true">✦</span>
+            <p class="panel-kicker" data-fact-chapter>A LITTLE ABOUT ME</p>
+            <h2 id="fact-title" data-fact-title></h2>
+            <p id="fact-copy" data-fact-copy></p>
+            <button class="game-button game-button-primary" type="button" data-fact-continue>Keep exploring <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="game-screen" data-screen="pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+          <div class="panel-card small-card">
             <p class="panel-kicker">TAKE YOUR TIME</p>
             <h2 id="pause-title">Quest paused.</h2>
-            <p>Your progress is right where you left it.</p>
-            <button id="resume-button" class="game-button game-button-primary" type="button">Back to the quest <span aria-hidden="true">→</span></button>
+            <p>Your chapter and keepsakes are saved on this device.</p>
+            <div class="panel-actions">
+              <button class="game-button game-button-primary" type="button" data-resume>Resume quest <span aria-hidden="true">→</span></button>
+              <button class="game-button game-button-quiet" type="button" data-restart-checkpoint>Restart at checkpoint</button>
+              <button class="game-button game-button-quiet" type="button" data-pause-title>Return to title</button>
+            </div>
           </div>
         </section>
 
-        <section id="finish-panel" class="game-panel" aria-labelledby="finish-title" hidden>
-          <div class="panel-card finish-card">
-            <span class="finish-spark" aria-hidden="true">✦</span>
-            <p class="panel-kicker">QUEST COMPLETE · NICE EXPLORING</p>
-            <h2 id="finish-title">The next chapter<br><em>is still unwritten.</em></h2>
-            <p id="finish-copy">You explored every world. Thanks for getting to know a little more about me.</p>
-            <div class="finish-stats"><span><strong id="finish-count">0</strong><small>profile finds</small></span><span><strong>04</strong><small>worlds explored</small></span></div>
-            <div class="panel-actions"><button id="replay-button" class="game-button game-button-primary" type="button">Play again <span aria-hidden="true">↻</span></button><a class="game-button game-button-quiet" href="index.html">Back to home</a></div>
+        <section class="game-screen" data-screen="chapter-complete" role="dialog" aria-modal="true" aria-labelledby="chapter-complete-title" hidden>
+          <div class="panel-card small-card">
+            <p class="panel-kicker">WORLD COMPLETE</p>
+            <h2 id="chapter-complete-title">A new path opens.</h2>
+            <p data-chapter-complete-copy></p>
+            <button class="game-button game-button-primary" type="button" data-next-chapter>Continue <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
-        <div id="game-announcer" class="sr-only" aria-live="assertive"></div>
+        <section class="game-screen celebration-screen" data-screen="celebrating" role="dialog" aria-modal="true" aria-labelledby="celebration-title" hidden>
+          <div class="panel-card small-card celebration-card">
+            <p class="panel-kicker">SUMMIT REACHED</p>
+            <h2 id="celebration-title">The next chapter<br><em>is still unwritten.</em></h2>
+            <p>You explored the worlds and discovered <span data-celebration-count>0</span> portfolio keepsakes.</p>
+            <span class="celebration-spark" aria-hidden="true">✦</span>
+          </div>
+        </section>
+
+        <section class="game-screen" data-screen="summary" role="dialog" aria-modal="true" aria-labelledby="summary-title" hidden>
+          <div class="panel-card summary-card">
+            <p class="panel-kicker">CAREER QUEST · COMPLETE</p>
+            <h2 id="summary-title">The next chapter<br><em>is still unwritten.</em></h2>
+            <p>You explored all four worlds and found <strong data-summary-count>0</strong> of 12 keepsakes.</p>
+            <p>I’m Nuray Iskandarli, a Mathematics student at ADA University. I’m curious about finance and business, enjoy learning new things and playing piano, and hope to build a business of my own.</p>
+            <div class="panel-actions">
+              <button class="game-button game-button-primary" type="button" data-play-again>Play again <span aria-hidden="true">↻</span></button>
+              <button class="game-button game-button-quiet" type="button" data-summary-codex>View fact codex</button>
+              <a class="game-button game-button-quiet" href="index.html">Back to home</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="sr-only" data-game-announcer aria-live="assertive"></div>
       </div>
 
-      <div class="touch-controls" aria-label="Touch controls">
+      <div class="touch-controls" role="group" aria-label="Touch controls">
         <div class="touch-move">
           <button class="touch-button" type="button" data-control="left" aria-label="Move left">←</button>
           <button class="touch-button" type="button" data-control="right" aria-label="Move right">→</button>
         </div>
-        <button class="touch-button touch-jump" type="button" data-control="jump" aria-label="Jump">JUMP <span aria-hidden="true">↑</span></button>
+        <button class="touch-button touch-jump" type="button" data-control="jump" aria-label="Jump or double-jump">JUMP <span aria-hidden="true">↑</span></button>
       </div>
+
       <div class="game-footer">
-        <span><i class="legend-gem" aria-hidden="true"></i> Find the floating keepsakes</span>
-        <span><i class="legend-flag" aria-hidden="true">⚑</i> Checkpoints save your place</span>
-        <span><i class="legend-portal" aria-hidden="true"></i> Reach the glowing arch to continue</span>
+        <span><i class="legend-keepsake" aria-hidden="true"></i> Collect portfolio keepsakes</span>
+        <span><i class="legend-checkpoint" aria-hidden="true">⚑</i> Checkpoints save your route</span>
+        <span class="game-controls-note">Arrow keys / A D to move · Space / W / ↑ to jump · Esc to pause</span>
       </div>
     </section>
 
-    <p class="game-note">A playful introduction, built from the details on my portfolio. Quest progress is saved on this device.</p>
+    <p class="game-note">A playful introduction built from the details on my portfolio. Adventure progress is saved on this device.</p>
   </main>
+
   <footer class="site-footer">
-    <div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">N</span><span>Nuray Iskandarli</span></a><p>ADA University · SITE 1101 Individual Project 4 <span aria-hidden="true">✦</span></p><span class="footer-copy">© <span data-current-year>2026</span> Nuray Iskandarli</span></div>
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">N</span><span>Nuray Iskandarli</span></a>
+      <p>ADA University · SITE 1101 Individual Project 4 <span aria-hidden="true">✦</span></p>
+      <span class="footer-copy">© <span data-current-year>2026</span> Nuray Iskandarli</span>
+    </div>
   </footer>
-  <script src="js/main.js" defer></script>
 </body>
 </html>

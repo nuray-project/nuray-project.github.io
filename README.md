@@ -1,6 +1,6 @@
 # Nuray Iskandarli — SITE 1101 Portfolio
 
-A personal portfolio for the SITE 1101 Individual Project 4. The site introduces Nuray, a Mathematics student at ADA University, and brings together her education, interests, skills, languages, and course project placeholders.
+A personal portfolio for the SITE 1101 Individual Project 4. The site introduces Nuray, a Mathematics student at ADA University, and brings together her education, interests, skills, languages, and course projects.
 
 ## Pages and folders
 
@@ -23,7 +23,7 @@ The pages use the details supplied for this project. The project page lists Nura
 
 The resume page awards exploration XP when a visitor opens a milestone card. XP tracks browsing progress only; it does not represent qualifications, work experience, or awards. Progress is stored locally in the visitor's browser.
 
-Career Quest is a standalone HTML5 Canvas platformer with four original chapters, keyboard and touch controls, checkpoints, hazards, profile collectibles, and browser-saved chapter and collection progress. Its collectible text reflects details already listed on the portfolio.
+Career Quest is a standalone HTML5 Canvas platformer with four original chapters: Logic Lab, Code Club, Robotics Workshop, and Future Business City. It includes logic-gate puzzles, moving and timed platforms, conveyors, spring pads, patrol hazards, checkpoints, keyboard and touch controls, synthesized sound effects, a keepsake codex, and browser-saved chapter and collection progress. Its collectible text reflects details already listed on the portfolio.
 
 ## Preview locally
 
